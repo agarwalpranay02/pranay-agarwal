@@ -64,16 +64,16 @@ export const PRODUCTS: Product[] = [
   {
     slug: "augleak",
     name: "AugLeak",
-    tagline: "Finds the test images an image model has already seen in training",
+    tagline: "Leakage audits for image datasets, from the pixels alone",
     url: "https://augleak.vercel.app",
     image: "/img/augleak.webp",
     imageAlt: "AugLeak home page: three photographs, six files each, with the test files and their training copies circled",
     summary:
-      "Many image datasets ship every photo with flipped, rotated and filtered copies, so a random split puts copies of test images into training and the test score measures memory. AugLeak finds those copies from the pixels alone, at a false-link rate the user chooses, on the user's own device. It also builds leak-free splits, scores a model on copied and clean test images, audits six public datasets and presents the research as interactive figures. It installs as an app on phones and computers.",
+      "A free, installable web app that finds the flipped, rotated and filtered copies leaking across a train/test split, from the pixels alone, on the user's own device. It builds leak-free splits, scores a model on copied and clean test images, and presents the research behind it as interactive figures.",
     metrics: [
       { value: "98.2% → 73.6%", label: "reported vs fresh-photo accuracy" },
-      { value: "≥ 32%", label: "of a public brain-MRI benchmark's test images are training copies" },
-      { value: "0.76 vs 0.20", label: "average precision at finding copies, against ImageNet embeddings" },
+      { value: "≥ 32%", label: "of a public brain-MRI test set copied from training" },
+      { value: "0.76", label: "average precision at finding copies, vs 0.20 baseline" },
     ],
     stack: ["Python", "SciPy", "PyTorch", "OpenCLIP", "TypeScript", "Web Workers", "Next.js", "PWA"],
   },
@@ -421,7 +421,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     quality: [
       "Parity tests compare features, scores, p-values and flagged images with fixtures made by the Python code",
-      "Playwright end-to-end tests on desktop and mobile cover every page, the demo audit and the API",
+      "50 Playwright end-to-end tests on desktop and mobile cover every page, the demo audit, the calculators, installability and the API",
+      "axe accessibility checks pass on every page in light and dark themes (WCAG 2 AA); Lighthouse scores 99–100",
       "Per-request CSP nonces, security headers, hashed and peppered API keys",
       "GitHub Actions runs lint, type-checks, tests, a production build, CodeQL, gitleaks and dependency audits",
     ],
