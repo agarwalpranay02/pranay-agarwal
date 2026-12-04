@@ -101,8 +101,8 @@ export const RESUME = {
         { label: "Code", url: "https://github.com/agarwalpranay02/augleak" },
       ],
       bullets: [
-        "**Leakage audit**: finds augmented copies across train/test splits from pixels alone, with calibrated **p-values**.",
-        "A model at **98.2%** on a leaky split scores **73.6%** on fresh photos; **at least 32%** of a brain-MRI test set leaked.",
+        "**Leakage audit**: finds augmented copies across splits from pixels alone, with **p-values**; **0.76 AP** vs 0.20 baseline.",
+        "A leaky split inflates MobileNetV3 from **73.6%** to **98.2%**; **≥32%** of a brain-MRI test set leaked (6 datasets audited).",
         "Runs **fully in the browser** (Web Workers) and matches the Python reference exactly (**same 29/75 flags**).",
       ],
     },

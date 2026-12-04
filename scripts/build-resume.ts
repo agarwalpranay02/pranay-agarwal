@@ -15,6 +15,7 @@ const esc = (s: string) =>
     .replace(/\^/g, "\\textasciicircum{}")
     .replace(/±/g, "$\\pm$")
     .replace(/×/g, "$\\times$")
+    .replace(/≥/g, "$\\geq$")
     .replace(/–/g, "--")
     .replace(/’/g, "'");
 
