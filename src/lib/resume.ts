@@ -102,7 +102,7 @@ export const RESUME = {
       ],
       bullets: [
         "**Leakage audit**: finds augmented copies across train/test splits from pixels alone, with calibrated **p-values**.",
-        "A model at **98.2%** on a leaky random split scores **73.6%** on fresh photos; **51%** of a brain-MRI test set leaked.",
+        "A model at **98.2%** on a leaky split scores **73.6%** on fresh photos; **at least 32%** of a brain-MRI test set leaked.",
         "Runs **fully in the browser** (Web Workers) and matches the Python reference exactly (**same 29/75 flags**).",
       ],
     },

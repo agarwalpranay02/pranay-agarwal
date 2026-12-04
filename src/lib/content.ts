@@ -67,15 +67,15 @@ export const PRODUCTS: Product[] = [
     tagline: "Finds the test images an image model has already seen in training",
     url: "https://augleak.vercel.app",
     image: "/img/augleak.webp",
-    imageAlt: "AugLeak home page replaying an audit of the Fruits-360 split",
+    imageAlt: "AugLeak home page: three photographs, six files each, with the test files and their training copies circled",
     summary:
-      "Many image datasets ship every photo with flipped, rotated and filtered copies, so a random split puts copies of test images into training and the test score measures memory. AugLeak finds those copies from the pixels alone, at a false-link rate the user chooses, entirely in the browser. It comes with a pair inspector, a registry of audited public datasets and a developer API.",
+      "Many image datasets ship every photo with flipped, rotated and filtered copies, so a random split puts copies of test images into training and the test score measures memory. AugLeak finds those copies from the pixels alone, at a false-link rate the user chooses, on the user's own device. It also builds leak-free splits, scores a model on copied and clean test images, audits six public datasets and presents the research as interactive figures. It installs as an app on phones and computers.",
     metrics: [
       { value: "98.2% → 73.6%", label: "reported vs fresh-photo accuracy" },
-      { value: "51%", label: "of a public brain-MRI test set found in training" },
-      { value: "29 / 75", label: "same images flagged as the Python reference" },
+      { value: "≥ 32%", label: "of a public brain-MRI benchmark's test images are training copies" },
+      { value: "0.76 vs 0.20", label: "average precision at finding copies, against ImageNet embeddings" },
     ],
-    stack: ["Python", "NumPy", "SciPy", "PyTorch", "TypeScript", "Web Workers", "Next.js", "PostgreSQL"],
+    stack: ["Python", "SciPy", "PyTorch", "OpenCLIP", "TypeScript", "Web Workers", "Next.js", "PWA"],
   },
   {
     slug: "tinymotion",
@@ -373,9 +373,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       { label: "MobileNetV3 fine-tuned on a random split, 16 copies per photo", value: "98.2% reported", note: "73.6% on fresh photographs; EfficientNet-B0 98.8% vs 75.0%" },
       { label: "Finding copies, average precision on a leaf dataset with known groups", value: "0.76", note: "against 0.20 for an ImageNet-embedding baseline" },
       { label: "Accuracy overstatement left after evaluation", value: "+1.1 points", note: "against +7.7 with a naive random split" },
-      { label: "Brain Tumor MRI (Kaggle), official test set", value: "51% leaked", note: "88 of 394 test images byte-identical to training images" },
+      { label: "Brain Tumor MRI (Kaggle), official test set", value: "≥ 32% copies", note: "confirmed by eye; 88 of 394 test images are byte-identical to training images" },
       { label: "PlantDoc, official test set", value: "8.9% compromised", note: "including test images filed in training under another label" },
-      { label: "Browser engine against the Python reference", value: "identical", note: "same 29 of 75 test images flagged on the demo split, in 8 s" },
+      { label: "Six public datasets audited, judged twice (second time blind)", value: "κ = 0.81", note: "93.7% agreement between the two judgements" },
+      { label: "Browser engine against the Python reference", value: "identical", note: "same 29 of 75 test images flagged on the demo split" },
     ],
     resultsNote:
       "Every number comes from the experiments in the open research code, and one script regenerates every figure, table and number from the saved results.",
@@ -384,7 +385,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { where: "Workers", title: "Two views", detail: "A blurred grey thumbnail in a centred disc and a 64-bit DCT hash, one worker per core" },
       { where: "Workers", title: "Transform search", detail: "Each test image tried in 28 versions against every training image of its class" },
       { where: "Workers", title: "Calibrate", detail: "Hubness correction, then a Gumbel null fitted on matches to other classes gives a p-value per pair" },
-      { where: "Page", title: "Report", detail: "Flagged pairs, per-class rates, a clean test list and a group-aware split, as CSV, JSON or Markdown" },
+      { where: "Page", title: "Report", detail: "Flagged pairs, per-class rates, a clean test list, a group-aware split and model accuracy on copied vs clean images, as CSV, JSON, Markdown or PDF" },
     ],
     decisions: [
       {
@@ -409,14 +410,14 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     shots: [
-      { src: "/img/augleak-result.webp", alt: "AugLeak audit result: 29 of 75 test images have a copy in training, by class", w: 900, h: 562, caption: "An audit of the Fruits-360 split: every flagged pair, with its p-value and the transform that matched." },
+      { src: "/img/augleak-result.webp", alt: "AugLeak audit result: 29 of 75 test images have a copy in training, by class", w: 900, h: 562, caption: "An audit of the Fruits-360 split: 29 of 75 test images have a copy in training, broken down by class, with every report one click away." },
       { src: "/img/augleak-phone.webp", alt: "AugLeak audit result on a phone", w: 600, h: 1298, caption: "The same audit on a phone." },
     ],
     stack: [
       { area: "Detection", items: "Structure and perceptual-hash views, a 28-transform search, hubness correction, a label-calibrated Gumbel null and Bonferroni combination" },
-      { area: "Research code", items: "Python, NumPy, SciPy, Pillow, PyTorch and timm baselines, scikit-learn, Matplotlib" },
-      { area: "In the browser", items: "TypeScript engine in module Web Workers, createImageBitmap and OffscreenCanvas decoding, JSZip, IndexedDB, an offline service worker" },
-      { area: "Web and API", items: "Next.js 16, React 19, Tailwind CSS 4, sharp, better-auth, Drizzle ORM and PostgreSQL, hashed API keys with quotas" },
+      { area: "Research code", items: "Python, NumPy, SciPy, Pillow, PyTorch, timm and OpenCLIP (MobileNetV3, EfficientNet-B0 and CLIP ViT-B/32 backbones), scikit-learn, Matplotlib" },
+      { area: "In the browser", items: "TypeScript engine in module Web Workers, createImageBitmap and OffscreenCanvas decoding, JSZip, IndexedDB; an installable PWA with an offline service worker" },
+      { area: "Web and API", items: "Next.js 16, React 19, Tailwind CSS 4, d3 charts, sharp, better-auth, Drizzle ORM and PostgreSQL, hashed API keys with quotas; WCAG AA, Lighthouse 99–100" },
     ],
     quality: [
       "Parity tests compare features, scores, p-values and flagged images with fixtures made by the Python code",
