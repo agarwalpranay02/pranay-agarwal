@@ -102,7 +102,7 @@ export const RESUME = {
       ],
       bullets: [
         "**Leakage audit**: finds augmented copies across splits from pixels alone, with **p-values**; **0.76 AP** vs 0.20 baseline.",
-        "A leaky split inflates MobileNetV3 from **73.6%** to **98.2%**; **≥32%** of a brain-MRI test set leaked (6 datasets audited).",
+        "A leaky split inflates MobileNetV3 from **73.6%** to **98.2%**; **≥32%** of a brain-MRI test set leaked (7 datasets audited).",
         "Runs **fully in the browser** (Web Workers) and matches the Python reference exactly (**same 29/75 flags**).",
       ],
     },

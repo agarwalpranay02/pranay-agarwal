@@ -374,8 +374,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       { label: "Finding copies, average precision on a leaf dataset with known groups", value: "0.76", note: "against 0.20 for an ImageNet-embedding baseline" },
       { label: "Accuracy overstatement left after evaluation", value: "+1.1 points", note: "against +7.7 with a naive random split" },
       { label: "Brain Tumor MRI (Kaggle), official test set", value: "≥ 32% copies", note: "confirmed by eye; 88 of 394 test images are byte-identical to training images" },
-      { label: "PlantDoc, official test set", value: "8.9% compromised", note: "including test images filed in training under another label" },
-      { label: "147 audit pairs from four datasets judged a second time, blind", value: "κ = 0.81", note: "93.7% agreement between the two judgements" },
+      { label: "PlantDoc, official test set", value: "10.6% compromised", note: "including test images filed in training under another label" },
+      { label: "Full-resolution field photos (PlantDoc-Aug), random split", value: "97.9% reported", note: "39.2% on fresh photographs (1-NN, 160 px, 27 classes)" },
       { label: "Browser engine against the Python reference", value: "identical", note: "same 29 of 75 test images flagged on the demo split" },
     ],
     resultsNote:
