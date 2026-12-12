@@ -72,7 +72,7 @@ export const PRODUCTS: Product[] = [
       "A free, installable web app that flags potential copies across training and test sets using pixels and class labels. It runs on your device, shows each match side by side and keeps detected groups together when you split the data.",
     metrics: [
       { value: "98.85% → 87.03%", label: "fine-tuned ViT, internal vs held-out CIFAR accuracy" },
-      { value: "10/10", label: "runs reversed the SSCD and DINOv2 ranking with medium edits" },
+      { value: "10/10", label: "CIFAR panels reversed the 1-NN ranking at full exposure" },
       { value: "0.732", label: "copy-detection AP on 12,750 brinjal variants" },
     ],
     stack: ["Python", "SciPy", "PyTorch", "OpenCLIP", "TypeScript", "Web Workers", "Next.js", "PWA"],
@@ -366,10 +366,11 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "augleak",
     problem:
-      "Edited versions of the same photo can land in both training and test sets. I tested whether that changes which classifier wins. With medium edits, DINOv2 led on unseen photos and SSCD led when edited siblings entered the training gallery. The ranking reversed in all ten randomisations.",
+      "Edited versions of the same photo can land in both training and test sets. I tested whether that changes which classifier wins. With medium edits, DINOv2 led on unseen photos and SSCD led when edited siblings entered the training gallery. I replicated the reversal on 3,000 new queries across ten disjoint CIFAR panels with one neighbour. With five neighbours DINOv2 kept its lead.",
     approach:
       "AugLeak compares photos under 28 transformations and uses class labels to score unusually close pairs. It runs locally in Web Workers. The Python experiments also evaluate SSCD and DINOv2 on the same files.",
     results: [
+      { label: "Fixed queries, medium edits and one neighbour", value: "29 points to 5.5", note: "DINOv2 led SSCD by 29 points without siblings. At full exposure SSCD led by 5.5 points." },
       { label: "MobileNetV3 fine-tuned on a random split, 8 versions per photo", value: "98.2% reported", note: "73.6% on fresh photographs; EfficientNet-B0 98.8% vs 75.0%" },
       { label: "CLIP ViT-B/32 fine-tuned end to end on an RTX 3050", value: "98.85% internal", note: "87.03% on 3,000 held-out CIFAR images, mean of three seeds" },
       { label: "Copy detection on 12,750 brinjal variants", value: "0.732 AP", note: "Raw SSCD and DINOv2 cosine score 0.683 and 0.598 on the same files. The published 13,600-file release also includes 850 original photographs." },
