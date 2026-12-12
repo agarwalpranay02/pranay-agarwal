@@ -69,11 +69,11 @@ export const PRODUCTS: Product[] = [
     image: "/img/augleak.webp",
     imageAlt: "AugLeak home page: three photographs, six files each, with the test files and their training copies circled",
     summary:
-      "A free, installable web app that finds the flipped, rotated and filtered copies leaking across a train/test split, from the pixels alone, on the user's own device. It builds leak-free splits, scores a model on copied and clean test images, and presents the research behind it as interactive figures.",
+      "A free, installable web app that finds the flipped, rotated and filtered copies leaking across a train/test split, from the pixels alone, on the user's own device. It keeps detected groups together across splits, scores a model on copied and clean test images, and presents the research behind it as interactive figures.",
     metrics: [
-      { value: "98.2% → 73.6%", label: "reported vs fresh-photo accuracy" },
+      { value: "98.85% → 87.03%", label: "fine-tuned ViT, internal vs held-out CIFAR accuracy" },
       { value: "≥ 32%", label: "of a public brain-MRI test set copied from training" },
-      { value: "0.76", label: "average precision at finding copies, vs 0.20 baseline" },
+      { value: "0.732", label: "copy-detection AP on 12,750 brinjal variants" },
     ],
     stack: ["Python", "SciPy", "PyTorch", "OpenCLIP", "TypeScript", "Web Workers", "Next.js", "PWA"],
   },
@@ -371,15 +371,16 @@ export const CASE_STUDIES: CaseStudy[] = [
       "AugLeak finds the copies without the creator's metadata. It compares every pair of images under 28 transforms in two pixel views, then turns the scores into p-values with a null model calibrated on matches between classes. The browser version runs in Web Workers on the user's device and reproduces the Python research code exactly.",
     results: [
       { label: "MobileNetV3 fine-tuned on a random split, 8 versions per photo", value: "98.2% reported", note: "73.6% on fresh photographs; EfficientNet-B0 98.8% vs 75.0%" },
-      { label: "Finding copies, average precision on a leaf dataset with known groups", value: "0.76", note: "against 0.20 for an ImageNet-embedding baseline" },
+      { label: "CLIP ViT-B/32 fine-tuned end to end on an RTX 3050", value: "98.85% internal", note: "87.03% on 3,000 held-out CIFAR images, mean of three seeds" },
+      { label: "Copy detection on 12,750 brinjal variants", value: "0.732 AP", note: "Raw SSCD and DINOv2 cosine score 0.683 and 0.598 on the same files. The published 13,600-file release also includes 850 original photographs." },
       { label: "Accuracy overstatement left after evaluation", value: "+1.1 points", note: "against +7.7 with a naive random split" },
       { label: "Brain Tumor MRI (Kaggle), official test set", value: "≥ 32% copies", note: "confirmed by eye; 88 of 394 test images are byte-identical to training images" },
       { label: "PlantDoc, official test set", value: "10.6% compromised", note: "including test images filed in training under another label" },
-      { label: "Full-resolution field photos (PlantDoc-Aug), random split", value: "97.9% reported", note: "39.2% on fresh photographs (1-NN, 160 px, 27 classes)" },
+      { label: "160-pixel field photos (PlantDoc-Aug), random split", value: "97.9% reported", note: "39.2% on fresh photographs (1-NN, 160 px, 27 classes)" },
       { label: "Browser engine against the Python reference", value: "identical", note: "same 29 of 75 test images flagged on the demo split" },
     ],
     resultsNote:
-      "Every number comes from the experiments in the open research code, and one script regenerates every figure, table and number from the saved results.",
+      "The research code includes per-seed records, source-group partitions and scripts to regenerate the numerical tables. One rater reviewed the visual audit pairs.",
     pipeline: [
       { where: "Browser", title: "Read", detail: "Folders or ZIP files read in the tab; nothing is uploaded" },
       { where: "Workers", title: "Two views", detail: "A blurred grey thumbnail in a centred disc and a 64-bit DCT hash, one worker per core" },
