@@ -62,9 +62,9 @@ out(String.raw`%-------------------------
 \usepackage{accsupp}
 % icons are decorative: give them empty text so ATS parsers and copy-paste skip them
 \newcommand{\icon}[1]{\BeginAccSupp{ActualText={}}\raisebox{-0.1\height}{#1}\EndAccSupp{}\,}
-\DisableLigatures[f]{encoding = *, family = *}
+\ifdefined\pdfgentounicode \DisableLigatures[f]{encoding = *, family = *}\relax\fi
 \usepackage{xurl}
-\input{glyphtounicode}
+\ifdefined\pdfgentounicode \input{glyphtounicode}\relax\fi
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -85,11 +85,11 @@ out(String.raw`%-------------------------
   \vspace{-1pt}\scshape\raggedright\large
 }{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
 
-\pdfgentounicode=1
+\ifdefined\pdfgentounicode \pdfgentounicode=1\relax\fi
 
 %-------------------------
 % Custom commands
-\newcommand{\resumeItem}[1]{\item\fontsize{9.5}{11.6}\selectfont{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeItem}[1]{\item\fontsize{9.5}{11.6}\selectfont{{#1\vspace{-2pt}}}}
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
@@ -197,6 +197,7 @@ out(`\\end{document}`);
 
 mkdirSync("resume/build", { recursive: true });
 writeFileSync("resume/pranay-agarwal-resume.tex", lines.join("\n") + "\n");
+if (process.argv.includes("--source-only")) process.exit(0);
 const run = () =>
   execFileSync("pdflatex", ["-interaction=nonstopmode", "-halt-on-error", "-output-directory=resume/build", "resume/pranay-agarwal-resume.tex"], { stdio: "pipe" });
 run();

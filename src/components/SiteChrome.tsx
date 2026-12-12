@@ -20,6 +20,7 @@ const COMMANDS: Command[] = [
   { id: "scholar", group: "Contact", label: "Google Scholar", url: PERSON.links.scholar, keywords: "citations" },
   { id: "orcid", group: "Contact", label: "ORCID", url: PERSON.links.orcid, hint: PERSON.orcidId },
   { id: "github", group: "Contact", label: "GitHub", url: PERSON.links.github, keywords: "code repositories" },
+  { id: "gitlab", group: "Contact", label: "GitLab", url: PERSON.links.gitlab, keywords: "open source contributor level 4" },
   { id: "theme", group: "Settings", label: "Toggle dark mode", action: "theme", keywords: "theme light dark" },
 ];
 
@@ -54,6 +55,7 @@ export function SiteFooter() {
           <li><a className="link" href={PERSON.links.scholar} target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
           <li><a className="link" href={PERSON.links.orcid} target="_blank" rel="noopener noreferrer">ORCID</a></li>
           <li><a className="link" href={PERSON.links.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a className="link" href={PERSON.links.gitlab} target="_blank" rel="noopener noreferrer">GitLab</a></li>
         </ul>
       </div>
     </footer>

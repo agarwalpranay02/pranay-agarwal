@@ -20,6 +20,7 @@ export const PERSON = {
     scholar: "https://scholar.google.com/citations?hl=en&user=L2xx3fgAAAAJ",
     orcid: "https://orcid.org/0009-0009-6879-4074",
     github: "https://github.com/agarwalpranay02",
+    gitlab: "https://gitlab.com/pranayagarwal2511",
   },
   orcidId: "0009-0009-6879-4074",
 } as const;
@@ -371,6 +372,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "AugLeak compares photos under 28 transformations and uses class labels to score unusually close pairs. It runs locally in Web Workers. The Python experiments also evaluate SSCD and DINOv2 on the same files.",
     results: [
       { label: "Fixed queries, medium edits and one neighbour", value: "29 points to 5.5", note: "DINOv2 led SSCD by 29 points without siblings. At full exposure SSCD led by 5.5 points." },
+      { label: "Choosing a classifier on a contaminated validation set", value: "29.2 points lost", note: "On ten CIFAR panels with a copy of every validation photo, I tested each choice on separate images. Pixel filtering cut mean loss to 17.47 points. An SSCD audit recovered the best classifier in all ten panels. On ridge gourd, pixel filtering increased loss." },
       { label: "MobileNetV3 fine-tuned on a random split, 8 versions per photo", value: "98.2% reported", note: "73.6% on fresh photographs; EfficientNet-B0 98.8% vs 75.0%" },
       { label: "CLIP ViT-B/32 fine-tuned end to end on an RTX 3050", value: "98.85% internal", note: "87.03% on 3,000 held-out CIFAR images, mean of three seeds" },
       { label: "Copy detection on 12,750 brinjal variants", value: "0.732 AP", note: "Raw SSCD and DINOv2 cosine score 0.683 and 0.598 on the same files. The published 13,600-file release also includes 850 original photographs." },

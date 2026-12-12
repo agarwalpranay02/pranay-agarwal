@@ -22,9 +22,9 @@
 \usepackage{accsupp}
 % icons are decorative: give them empty text so ATS parsers and copy-paste skip them
 \newcommand{\icon}[1]{\BeginAccSupp{ActualText={}}\raisebox{-0.1\height}{#1}\EndAccSupp{}\,}
-\DisableLigatures[f]{encoding = *, family = *}
+\ifdefined\pdfgentounicode \DisableLigatures[f]{encoding = *, family = *}\relax\fi
 \usepackage{xurl}
-\input{glyphtounicode}
+\ifdefined\pdfgentounicode \input{glyphtounicode}\relax\fi
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -45,11 +45,11 @@
   \vspace{-1pt}\scshape\raggedright\large
 }{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
 
-\pdfgentounicode=1
+\ifdefined\pdfgentounicode \pdfgentounicode=1\relax\fi
 
 %-------------------------
 % Custom commands
-\newcommand{\resumeItem}[1]{\item\fontsize{9.5}{11.6}\selectfont{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeItem}[1]{\item\fontsize{9.5}{11.6}\selectfont{{#1\vspace{-2pt}}}}
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
@@ -84,14 +84,12 @@
 
 \begin{center}
     {\Huge \scshape Pranay Agarwal} \\ \vspace{2pt}
-    \small \icon{\faPhone*}\href{tel:+919351609343}{\underline{+91 9351609343}} ~$|$~ \icon{\faEnvelope}\href{mailto:pranayagarwal2511@gmail.com}{\underline{pranayagarwal2511@gmail.com}} ~$|$~ \icon{\faGlobe}\href{https://pranay-agarwal.vercel.app}{\underline{Portfolio}} ~$|$~ \icon{\faLinkedin}\href{https://www.linkedin.com/in/pranay-agarwal-83b177295/}{\underline{LinkedIn}} ~$|$~ \icon{\faGithub}\href{https://github.com/agarwalpranay02}{\underline{GitHub}} ~$|$~ \icon{\faOrcid}\href{https://orcid.org/0009-0009-6879-4074}{\underline{ORCID}}
+    \small \icon{\faPhone*}\href{tel:+919351609343}{\underline{+91 9351609343}} ~$|$~ \icon{\faEnvelope}\href{mailto:pranayagarwal2511@gmail.com}{\underline{pranayagarwal2511@gmail.com}} ~$|$~ \icon{\faGlobe}\href{https://pranay-agarwal.vercel.app}{\underline{Portfolio}} ~$|$~ \icon{\faLinkedin}\href{https://www.linkedin.com/in/pranay-agarwal-83b177295/}{\underline{LinkedIn}} ~$|$~ \icon{\faGithub}\href{https://github.com/agarwalpranay02}{\underline{GitHub}} ~$|$~ \href{https://gitlab.com/pranayagarwal2511}{\underline{GitLab}} ~$|$~ \icon{\faOrcid}\href{https://orcid.org/0009-0009-6879-4074}{\underline{ORCID}}
 \end{center}
 
 \section{Education}
   \resumeSubHeadingListStart
-    \resumeSubheading{Birla Institute of Technology, Mesra}{Ranchi, India}{Bachelor of Technology in Computer Science; CGPA: 8.37/10}{2022 -- 2026}
-    \resumeSubheading{Blue Heaven Vidyalaya}{Jaipur, India}{Senior Secondary (Class XII), CBSE: 92.4\%}{2022}
-    \resumeSubheading{Ryan International School}{Jaipur, India}{Secondary (Class X), CBSE: 91.4\%}{2020}
+    \resumeSubheading{Birla Institute of Technology, Mesra}{Ranchi, India}{Bachelor of Technology in Computer Science, CGPA: 8.37/10}{2022 -- 2026}
   \resumeSubHeadingListEnd
 
 \section{Experience}
@@ -102,29 +100,33 @@
         \resumeItem{Collected \textbf{600 ridge gourd leaf photos} on farms in Jaipur and expanded them to a \textbf{9,000-image dataset} with 15 preprocessing techniques; \href{https://ieee-dataport.org/documents/preprocessed-indian-ridge-gourd-leaf-image-dataset-healthy-and-diseased-leaf-minor}{\underline{published on IEEE DataPort}}, featured in its newsletter.}
         \resumeItem{Benchmarked \textbf{5 models} and designed a \textbf{DenseNet121 + XGBoost} hybrid with \textbf{92.0\% accuracy (F1 0.92)} vs 89.6\% for the best CNN; \textbf{first-author} Springer paper, MIND 2025 (\href{https://github.com/agarwalpranay02/Hybrid-Deep-Learning-for-Plant-Disease-Diagnosis}{\underline{code}}).}
         \resumeItem{Co-developed \textbf{Fasal Saathi}, an AI Android app for one-photo leaf diagnosis, \href{https://play.google.com/store/apps/details?id=com.param.finddiseaseai}{\underline{live on Google Play}} with \textbf{100+ downloads}; covered by \textbf{Punjab Kesari}.}
-        \resumeItem{Extended to brinjal: a \textbf{13,600-image dataset} from 850 field photos on \href{https://data.mendeley.com/datasets/c39p3k87g2}{\underline{Mendeley Data}}, adding a second crop to the app.}
+        \resumeItem{Added brinjal to the app and released \href{https://data.mendeley.com/datasets/c39p3k87g2}{\underline{850 original photos and 12,750 variants}} on Mendeley Data.}
         \resumeItem{Co-designed an \textbf{IoT device for real-time leaf image capture and augmentation} to replace one-by-one phone photos; \textbf{design registered with the Government of India} (\href{https://drive.google.com/file/d/1fnbNIrKeal7NGtuPIZunkuAs7jU-0VHw/view?usp=sharing}{\underline{No. 476293-001}}).}
       \resumeItemListEnd
     \resumeSubheading{Starlight Data Solutions}{May 2025 -- Jul 2025}{Software Engineering Intern}{Noida, India}
       \resumeItemListStart
-        \resumeItem{Contributed to an \textbf{automated firmware management system} tracking releases across OEM vendor websites.}
-        \resumeItem{Worked on its \textbf{Python scraping engine} (Selenium, BeautifulSoup), \textbf{Flask} API, \textbf{MongoDB} and \textbf{Elasticsearch}.}
+        \resumeItem{Helped automate firmware release tracking across OEM websites using \textbf{Python, Selenium and BeautifulSoup}.}
+        \resumeItem{Contributed to the \textbf{Flask API} and the storage and search components using \textbf{MongoDB and Elasticsearch}.}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
 \section{Projects}
   \resumeSubHeadingListStart
-    \resumeProjectHeading{\textbf{LeafCheckup} $|$ \emph{PyTorch, ONNX Runtime Web, WebAssembly, Next.js, FastAPI}}{\href{https://leafcheckup.vercel.app}{\underline{Live}} $|$ \href{https://github.com/agarwalpranay02/leafcheckup}{\underline{Code}}}
-      \resumeItemListStart
-        \resumeItem{Trained \textbf{EfficientNet-B0}: \textbf{94.9\% on 217 unseen leaves} (leak-free split); \textbf{98.9\% vs 92.0\%} over the paper baseline.}
-        \resumeItem{Runs \textbf{fully in the browser} (ONNX Runtime Web, WebAssembly, WebGPU) at \textbf{$\sim$120 ms/photo}; offline-ready PWA.}
-        \resumeItem{\textbf{Out-of-distribution detector (0.993 AUROC)}, calibrated confidence (\textbf{ECE 1.8\%}), heatmaps, developer \textbf{API}.}
-      \resumeItemListEnd
     \resumeProjectHeading{\textbf{AugLeak} $|$ \emph{Python, SciPy, PyTorch, TypeScript, Web Workers, Next.js}}{\href{https://augleak.vercel.app}{\underline{Live}} $|$ \href{https://github.com/agarwalpranay02/augleak}{\underline{Code}}}
       \resumeItemListStart
-        \resumeItem{Flagged possible copies across splits in \textbf{7 datasets}. Pixel matching reached \textbf{0.732 AP} on 12,750 brinjal variants.}
-        \resumeItem{Fine-tuned \textbf{CLIP ViT-B/32} on CIFAR-Aug. Accuracy fell from \textbf{98.85\%} internally to \textbf{87.03\%} on held-out images.}
-        \resumeItem{Runs \textbf{fully in the browser} (Web Workers) and matches the Python reference exactly (\textbf{same 29/75 flags}).}
+        \resumeItem{Built a browser audit tool with \textbf{Web Workers}. It flagged the same \textbf{29 of 75 images} as Python on a test split.}
+        \resumeItem{Audited \textbf{7 datasets} and measured \textbf{0.732 average precision} for copy detection on 12,750 brinjal variants.}
+        \resumeItem{Tested \textbf{3,000 CIFAR-10 queries}. Adding edited copies reversed the SSCD and DINOv2 ranking in \textbf{10/10 panels} with one nearest neighbour. DINOv2 kept its lead with five.}
+      \resumeItemListEnd
+    \resumeProjectHeading{\textbf{LeafCheckup} $|$ \emph{PyTorch, ONNX Runtime Web, WebAssembly, Next.js, FastAPI}}{\href{https://leafcheckup.vercel.app}{\underline{Live}} $|$ \href{https://github.com/agarwalpranay02/leafcheckup}{\underline{Code}}}
+      \resumeItemListStart
+        \resumeItem{Trained \textbf{EfficientNet-B0} on six classes of leaf images. It scored \textbf{94.9\% accuracy on 217 unseen leaves}.}
+        \resumeItem{Deployed offline inference in the browser with \textbf{ONNX Runtime Web} at \textbf{$\sim$120 ms per photo}.}
+        \resumeItem{Added out-of-distribution detection (\textbf{0.993 AUROC}), confidence calibration (\textbf{1.8\% ECE}) and heatmaps.}
+      \resumeItemListEnd
+    \resumeProjectHeading{\textbf{TinyMotion} $|$ \emph{1D CNN, TensorFlow Lite, C99}}{\href{https://tinymotion.vercel.app}{\underline{Live}} $|$ \href{https://github.com/agarwalpranay02/tinymotion}{\underline{Code}}}
+      \resumeItemListStart
+        \resumeItem{Trained a \textbf{35,558-parameter} activity classifier on phone motion data. Mean accuracy was \textbf{93.4\%} across five runs on \textbf{9 unseen people}. Exported an \textbf{85.7 KB} INT8 model and a C99 header.}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
@@ -153,7 +155,7 @@
     \item \begin{itemize}[leftmargin=0.15in]
       \resumeItem{\textbf{Featured Researcher}, Springer Nature India Research Tour 2025; \textbf{paper presenter}, WCAIAA 2026, NFSU Goa.}
       \resumeItem{\textbf{Oracle Certified Professional}: OCI Data Science, OCI Generative AI, AI Vector Search; OCI AI Foundations Associate.}
-      \resumeItem{\textbf{Coordinator, Sports Committee}, BIT Mesra; senior coordinator of Cavorts 2023, the annual sports tournament.}
+      \resumeItem{\href{https://contributors.gitlab.com/users/pranayagarwal2511}{\underline{GitLab Level 4 contributor}}, recognized in the \href{https://forum.gitlab.com/t/2026-12-07-community-contributor-roundup/136544}{\underline{December 2026 community roundup}}.}
       \resumeItem{\textbf{IELTS Academic}: overall band 7.5 (CEFR C1), May 2026.}
     \end{itemize}\vspace{-4pt}
   \resumeSubHeadingListEnd

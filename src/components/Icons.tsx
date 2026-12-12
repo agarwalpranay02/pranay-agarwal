@@ -3,6 +3,12 @@ import type { SVGProps } from "react";
 type P = SVGProps<SVGSVGElement>;
 const base = { width: 16, height: 16, viewBox: "0 0 24 24", "aria-hidden": true } as const;
 
+export const GitLabIcon = (p: P) => (
+  <svg {...base} fill="currentColor" {...p}>
+    <path d="M5.1 2.1a.65.65 0 0 1 1.23.03L8.6 9h6.8l2.27-6.87a.65.65 0 0 1 1.23-.03l3.5 10.67a2.5 2.5 0 0 1-.9 2.8L12 22.4l-9.5-6.83a2.5 2.5 0 0 1-.9-2.8L5.1 2.1Z" />
+    <path d="M2.5 11.5 12 22l9.5-10.5L12 16Z" fill="var(--bg, white)" opacity=".42" />
+  </svg>
+);
 export const MailIcon = (p: P) => (
   <svg {...base} fill="none" stroke="currentColor" strokeWidth="1.8" {...p}>
     <rect x="3" y="5" width="18" height="14" rx="2" />
