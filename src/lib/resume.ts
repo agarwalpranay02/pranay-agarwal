@@ -101,8 +101,8 @@ export const RESUME = {
         { label: "Code", url: "https://github.com/agarwalpranay02/augleak" },
       ],
       bullets: [
-        "**Leakage audit**: finds augmented copies across splits from pixels alone, with **p-values**; **0.76 AP** vs 0.20 baseline.",
-        "A leaky split inflates MobileNetV3 from **73.6%** to **98.2%**; **≥32%** of a brain-MRI test set leaked (7 datasets audited).",
+        "Flagged possible copies across splits in **7 datasets**. Pixel matching reached **0.732 AP** on 12,750 brinjal variants.",
+        "Fine-tuned **CLIP ViT-B/32** on CIFAR-Aug. Accuracy fell from **98.85%** internally to **87.03%** on held-out images.",
         "Runs **fully in the browser** (Web Workers) and matches the Python reference exactly (**same 29/75 flags**).",
       ],
     },

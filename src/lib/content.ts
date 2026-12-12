@@ -64,15 +64,15 @@ export const PRODUCTS: Product[] = [
   {
     slug: "augleak",
     name: "AugLeak",
-    tagline: "Leakage audits for image datasets, from the pixels alone",
+    tagline: "Check image datasets for hidden copies before training",
     url: "https://augleak.vercel.app",
     image: "/img/augleak.webp",
     imageAlt: "AugLeak home page: three photographs, six files each, with the test files and their training copies circled",
     summary:
-      "A free, installable web app that finds the flipped, rotated and filtered copies leaking across a train/test split, from the pixels alone, on the user's own device. It keeps detected groups together across splits, scores a model on copied and clean test images, and presents the research behind it as interactive figures.",
+      "A free, installable web app that flags potential copies across training and test sets using pixels and class labels. It runs on your device, shows each match side by side and keeps detected groups together when you split the data.",
     metrics: [
       { value: "98.85% → 87.03%", label: "fine-tuned ViT, internal vs held-out CIFAR accuracy" },
-      { value: "≥ 32%", label: "of a public brain-MRI test set copied from training" },
+      { value: "10/10", label: "runs reversed the SSCD and DINOv2 ranking with medium edits" },
       { value: "0.732", label: "copy-detection AP on 12,750 brinjal variants" },
     ],
     stack: ["Python", "SciPy", "PyTorch", "OpenCLIP", "TypeScript", "Web Workers", "Next.js", "PWA"],
@@ -366,17 +366,17 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "augleak",
     problem:
-      "Many public image datasets are released already augmented: each photo comes with rotated, flipped, recoloured and filtered copies, and nothing in the file list says which files belong together. Split such a release at random and almost every test image has a copy in training, so the reported accuracy measures memory. On a dataset built this way, a fine-tuned MobileNetV3 reported 98.2% and scored 73.6% on fresh photographs.",
+      "Edited versions of the same photo can land in both training and test sets. I tested whether that changes which classifier wins. With medium edits, DINOv2 led on unseen photos and SSCD led when edited siblings entered the training gallery. The ranking reversed in all ten randomisations.",
     approach:
-      "AugLeak finds the copies without the creator's metadata. It compares every pair of images under 28 transforms in two pixel views, then turns the scores into p-values with a null model calibrated on matches between classes. The browser version runs in Web Workers on the user's device and reproduces the Python research code exactly.",
+      "AugLeak compares photos under 28 transformations and uses class labels to score unusually close pairs. It runs locally in Web Workers. The Python experiments also evaluate SSCD and DINOv2 on the same files.",
     results: [
       { label: "MobileNetV3 fine-tuned on a random split, 8 versions per photo", value: "98.2% reported", note: "73.6% on fresh photographs; EfficientNet-B0 98.8% vs 75.0%" },
       { label: "CLIP ViT-B/32 fine-tuned end to end on an RTX 3050", value: "98.85% internal", note: "87.03% on 3,000 held-out CIFAR images, mean of three seeds" },
       { label: "Copy detection on 12,750 brinjal variants", value: "0.732 AP", note: "Raw SSCD and DINOv2 cosine score 0.683 and 0.598 on the same files. The published 13,600-file release also includes 850 original photographs." },
       { label: "Accuracy overstatement left after evaluation", value: "+1.1 points", note: "against +7.7 with a naive random split" },
-      { label: "Brain Tumor MRI (Kaggle), official test set", value: "≥ 32% copies", note: "confirmed by eye; 88 of 394 test images are byte-identical to training images" },
-      { label: "PlantDoc, official test set", value: "10.6% compromised", note: "including test images filed in training under another label" },
-      { label: "160-pixel field photos (PlantDoc-Aug), random split", value: "97.9% reported", note: "39.2% on fresh photographs (1-NN, 160 px, 27 classes)" },
+      { label: "Brain Tumor MRI (Kaggle), official test set", value: "88 of 394 identical", note: "One rater marked 40 further matches as the same slice" },
+      { label: "PlantDoc, official test set", value: "8 exact matches", note: "Across labels. One rater also marked 17 of 40 high-ranked same-class pairs as the same photograph" },
+      { label: "160-pixel field photos (PlantDoc-Aug), random split", value: "97.9% reported", note: "39.2% on 212 screened holdout photos (1-NN, 160 px, 27 classes)" },
       { label: "Browser engine against the Python reference", value: "identical", note: "same 29 of 75 test images flagged on the demo split" },
     ],
     resultsNote:
@@ -386,13 +386,13 @@ export const CASE_STUDIES: CaseStudy[] = [
       { where: "Workers", title: "Two views", detail: "A blurred grey thumbnail in a centred disc and a 64-bit DCT hash, one worker per core" },
       { where: "Workers", title: "Transform search", detail: "Each test image tried in 28 versions against every training image of its class" },
       { where: "Workers", title: "Calibrate", detail: "Hubness correction, then a Gumbel null fitted on matches to other classes gives a p-value per pair" },
-      { where: "Page", title: "Report", detail: "Flagged pairs, per-class rates, a clean test list, a group-aware split and model accuracy on copied vs clean images, as CSV, JSON, Markdown or PDF" },
+      { where: "Page", title: "Report", detail: "Flagged pairs, per-class rates, an unflagged list, a group-aware split and accuracy on flagged vs unflagged images, as CSV, JSON, Markdown or PDF" },
     ],
     decisions: [
       {
-        title: "Calibrate on other classes, not on a threshold",
+        title: "Use other classes as a reference",
         detail:
-          "An edited copy never changes class, so an image's best match in another class is a match to an unrelated image. Fitting those maxima gives a false-link rate the user can set, instead of a similarity cut-off that means something different on every dataset.",
+          "Matches across classes provide an empirical reference. Similar backgrounds or inconsistent labels can produce false links, so the app shows the pairs for review.",
       },
       {
         title: "Port the reference exactly",
@@ -411,7 +411,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     shots: [
-      { src: "/img/augleak-result.webp", alt: "AugLeak audit result: 29 of 75 test images have a copy in training, by class", w: 900, h: 562, caption: "An audit of the Fruits-360 split: 29 of 75 test images have a copy in training, broken down by class, with every report one click away." },
+      { src: "/img/augleak-result.webp", alt: "AugLeak audit result: 29 of 75 test images flagged for review, by class", w: 900, h: 562, caption: "An audit of the Fruits-360 split: 29 of 75 test images flagged for review, broken down by class, with every report one click away." },
       { src: "/img/augleak-phone.webp", alt: "AugLeak audit result on a phone", w: 600, h: 1298, caption: "The same audit on a phone." },
     ],
     stack: [
@@ -422,7 +422,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     quality: [
       "Parity tests compare features, scores, p-values and flagged images with fixtures made by the Python code",
-      "50 Playwright end-to-end tests on desktop and mobile cover every page, the demo audit, the calculators, installability and the API",
+      "Playwright end-to-end tests on desktop and mobile cover every page, the demo audit, the calculators, installability and the API",
       "axe accessibility checks pass on every page in light and dark themes (WCAG 2 AA); Lighthouse scores 99–100",
       "Per-request CSP nonces, security headers, hashed and peppered API keys",
       "GitHub Actions runs lint, type-checks, tests, a production build, CodeQL, gitleaks and dependency audits",
