@@ -79,7 +79,7 @@ export const RESUME = {
       bullets: [
         "Built a browser audit tool with **Web Workers**. It flagged the same **29 of 75 images** as Python on a test split.",
         "Audited **7 datasets** and measured **0.732 average precision** for copy detection on 12,750 brinjal variants.",
-        "Tested **6,000 images**. Edited training copies changed which classifier won in **all ten CIFAR-10 panels** and none of the ten EuroSAT panels using one nearest neighbour.",
+        "Trained **80 CNNs** across CIFAR-10 and EuroSAT. In a separate CIFAR-10 test, choosing among ten DINOv2 and CLIP classifiers on validation images with training copies cost **9.61 accuracy points**.",
       ],
     },
     {
