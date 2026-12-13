@@ -73,7 +73,7 @@ export const PRODUCTS: Product[] = [
       "A free, installable web app that flags potential copies across training and test sets using pixels and class labels. It runs on your device, shows each match side by side and keeps detected groups together when you split the data.",
     metrics: [
       { value: "98.85% → 87.03%", label: "fine-tuned ViT, internal vs held-out CIFAR accuracy" },
-      { value: "10/10", label: "CIFAR panels reversed the 1-NN ranking at full exposure" },
+      { value: "80", label: "CNN training runs across CIFAR-10 and EuroSAT" },
       { value: "0.732", label: "copy-detection AP on 12,750 brinjal variants" },
     ],
     stack: ["Python", "SciPy", "PyTorch", "OpenCLIP", "TypeScript", "Web Workers", "Next.js", "PWA"],
@@ -372,6 +372,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "AugLeak compares photos under 28 transformations and uses class labels to score unusually close pairs. It runs locally in Web Workers. The Python experiments also evaluate SSCD and DINOv2 on the same files.",
     results: [
       { label: "Fixed queries, medium edits and one neighbour", value: "29 points to 5.5", note: "DINOv2 led SSCD by 29 points without siblings. At full exposure SSCD led by 5.5 points." },
+      { label: "Choosing a classifier without a copy detector", value: "9.61 points lost", note: "I trained 80 small CNNs and compared ten classifiers built on DINOv2 and CLIP. On CIFAR-10, choosing among the ten using validation copies cut test accuracy from 82.71% to 73.10%. The CNNs and EuroSAT did not show a comparable loss." },
       { label: "External check on EuroSAT satellite images", value: "3,000 queries", note: "I repeated the one-neighbour comparison on ten disjoint panels of EuroSAT tiles. Without copies, SSCD led by 9.43 points. With an edited copy for every query, SSCD led by 18.57 points." },
       { label: "Choosing a classifier on a contaminated validation set", value: "29.2 points lost", note: "On ten CIFAR panels with a copy of every validation photo, I tested each choice on separate images. Pixel filtering cut mean loss to 17.47 points. An SSCD audit recovered the best classifier in all ten panels. On ridge gourd, pixel filtering increased loss." },
       { label: "MobileNetV3 fine-tuned on a random split, 8 versions per photo", value: "98.2% reported", note: "73.6% on fresh photographs; EfficientNet-B0 98.8% vs 75.0%" },
