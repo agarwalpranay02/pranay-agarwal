@@ -79,7 +79,7 @@ export const RESUME = {
       bullets: [
         "Built a browser audit tool with **Web Workers**. It flagged the same **29 of 75 images** as Python on a test split.",
         "Audited **7 datasets** and measured **0.732 average precision** for copy detection on 12,750 brinjal variants.",
-        "Tested **3,000 CIFAR-10 queries**. Adding edited copies reversed the SSCD and DINOv2 ranking in **10/10 panels** with one nearest neighbour. DINOv2 kept its lead with five.",
+        "Tested **6,000 images**. Edited training copies changed which classifier won in **all ten CIFAR-10 panels** and none of the ten EuroSAT panels using one nearest neighbour.",
       ],
     },
     {

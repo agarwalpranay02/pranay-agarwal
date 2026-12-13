@@ -367,11 +367,12 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "augleak",
     problem:
-      "Edited versions of the same photo can land in both training and test sets. I tested whether that changes which classifier wins. With medium edits, DINOv2 led on unseen photos and SSCD led when edited siblings entered the training gallery. I replicated the reversal on 3,000 new queries across ten disjoint CIFAR panels with one neighbour. With five neighbours DINOv2 kept its lead.",
+      "Edited versions of the same photo can land in both training and test sets. I tested whether that changes which classifier wins. With medium edits, DINOv2 led on unseen photos and SSCD led when edited siblings entered the training gallery. I replicated the reversal on 3,000 new queries across ten disjoint CIFAR panels with one neighbour. With five neighbours DINOv2 kept its lead. I then tested the same comparison on 3,000 satellite tiles from EuroSAT.",
     approach:
       "AugLeak compares photos under 28 transformations and uses class labels to score unusually close pairs. It runs locally in Web Workers. The Python experiments also evaluate SSCD and DINOv2 on the same files.",
     results: [
       { label: "Fixed queries, medium edits and one neighbour", value: "29 points to 5.5", note: "DINOv2 led SSCD by 29 points without siblings. At full exposure SSCD led by 5.5 points." },
+      { label: "External check on EuroSAT satellite images", value: "3,000 queries", note: "I repeated the one-neighbour comparison on ten disjoint panels of EuroSAT tiles. Without copies, SSCD led by 9.43 points. With an edited copy for every query, SSCD led by 18.57 points." },
       { label: "Choosing a classifier on a contaminated validation set", value: "29.2 points lost", note: "On ten CIFAR panels with a copy of every validation photo, I tested each choice on separate images. Pixel filtering cut mean loss to 17.47 points. An SSCD audit recovered the best classifier in all ten panels. On ridge gourd, pixel filtering increased loss." },
       { label: "MobileNetV3 fine-tuned on a random split, 8 versions per photo", value: "98.2% reported", note: "73.6% on fresh photographs; EfficientNet-B0 98.8% vs 75.0%" },
       { label: "CLIP ViT-B/32 fine-tuned end to end on an RTX 3050", value: "98.85% internal", note: "87.03% on 3,000 held-out CIFAR images, mean of three seeds" },
