@@ -92,6 +92,8 @@ img { max-width: 100%; height: auto; }
 }
 .rule::before { left: -5px; }
 .rule::after { right: -5px; }
+/* Keep the edge marks inside the available gutter on narrow screens. */
+@media (max-width: 791px) { .rule::before, .rule::after { display: none; } }
 .pad { padding: 2.25rem 1.5rem; }
 @media (min-width: 640px) { .pad { padding: 2.75rem 2.5rem; } }
 
