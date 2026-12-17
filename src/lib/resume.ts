@@ -77,9 +77,9 @@ export const RESUME = {
         { label: "Code", url: "https://github.com/agarwalpranay02/augleak" },
       ],
       bullets: [
-        "Built a browser audit tool with **Web Workers**. It flagged the same **29 of 75 images** as the Python implementation.",
-        "Ran **320 training jobs** on an RTX 3050, fine-tuning all 12 blocks of a **22M-parameter ViT** in 40 of them.",
-        "Measured a **4.63-point drop** in test accuracy when validation copies guided model selection on Fashion-MNIST.",
+        "Built an image audit tool with **Web Workers**. It flagged the same 29 of 75 demo images as the Python version.",
+        "Ran **356 training jobs** on an RTX 3050, including 36 fine-tuning runs with ResNet, MobileNet and DINOv2.",
+        "Measured a **9.61-point** drop in CIFAR-10 test accuracy when training copies entered validation for ten classifiers.",
       ],
     },
     {

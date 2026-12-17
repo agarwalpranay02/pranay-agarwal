@@ -72,8 +72,8 @@ export const PRODUCTS: Product[] = [
     summary:
       "A free, installable web app that flags potential copies across training and test sets using pixels and class labels. It runs on your device, shows each match side by side and keeps detected groups together when you split the data.",
     metrics: [
-      { value: "4.63 points", label: "test accuracy lost to validation copies on Fashion-MNIST" },
-      { value: "320", label: "training runs across seven datasets, including 40 DINOv2 fine-tunes" },
+      { value: "9.61 points", label: "test accuracy lost on CIFAR-10 when validation copies influenced model choice" },
+      { value: "356", label: "training runs, including 36 comparing three pretrained networks" },
       { value: "0.732", label: "copy-detection AP on 12,750 brinjal variants" },
     ],
     stack: ["Python", "SciPy", "PyTorch", "OpenCLIP", "TypeScript", "Web Workers", "Next.js", "PWA"],
@@ -374,7 +374,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       { label: "Fixed queries, medium edits and one neighbour", value: "29 points to 5.5", note: "DINOv2 led SSCD by 29 points without siblings. At full exposure SSCD led by 5.5 points." },
       { label: "When training copies change the winner", value: "4.63 and 5.56 points", note: "Choosing among ten classifiers using validation images with training copies reduced test accuracy by 4.63 points on Fashion-MNIST and 5.56 on MNIST. The other three new datasets gave less certain results." },
       { label: "Fine-tuning a pretrained transformer", value: "40 runs on an RTX 3050", note: "I fine-tuned all 12 blocks of DINOv2 ViT-S/14. On Flowers, validation accuracy rose by 9.40 points with copies. Both checkpoint choices averaged 85.40% on separate test photographs. On SVHN, test accuracy was 38.85% versus 38.90%." },
-      { label: "Checking image provenance", value: "6,527 of 24,600 lookups", note: "With reliable source records, a stopping rule recovered all winning models in 140 simulations. With all records checked, one wrong label could change ties in 82 fits. At least one original winner always remained." },
+      { label: "Choosing between networks", value: "36 fine-tuning runs", note: "I compared ResNet-18, MobileNetV3-Small and DINOv2 on the same photos. Choosing a network with validation copies cost 2.75 test accuracy points on Flowers and gained 0.26 on brinjal, averaged over three runs per collection." },
+      { label: "Checking image provenance", value: "6,527 of 24,600 lookups", note: "With reliable source records, a stopping rule recovered all winning models in 140 simulations. Allowing one wrong source record per comparison, full inspection guaranteed the complete set in 58 cases and a specific winner in 107." },
       { label: "Choosing a classifier without a copy detector", value: "9.61 points lost", note: "I trained 80 small CNNs and compared ten classifiers built on DINOv2 and CLIP. On CIFAR-10, choosing among the ten using validation copies cut test accuracy from 82.71% to 73.10%. The CNNs and EuroSAT did not show a comparable loss." },
       { label: "External check on EuroSAT satellite images", value: "3,000 queries", note: "I repeated the one-neighbour comparison on ten disjoint panels of EuroSAT tiles. Without copies, SSCD led by 9.43 points. With an edited copy for every query, SSCD led by 18.57 points." },
       { label: "Choosing a classifier on a contaminated validation set", value: "29.2 points lost", note: "On ten CIFAR panels with a copy of every validation photo, I tested each choice on separate images. Pixel filtering cut mean loss to 17.47 points. An SSCD audit recovered the best classifier in all ten panels. On ridge gourd, pixel filtering increased loss." },
