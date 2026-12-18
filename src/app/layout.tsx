@@ -32,8 +32,6 @@ const JSON_LD = {
   "@type": "Person",
   name: PERSON.name,
   jobTitle: PERSON.role,
-  worksFor: { "@type": "Organization", name: PERSON.company },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "Birla Institute of Technology, Mesra" },
   address: { "@type": "PostalAddress", addressLocality: "Jaipur", addressCountry: "IN" },
   email: `mailto:${PERSON.email}`,
   url: SITE.url,

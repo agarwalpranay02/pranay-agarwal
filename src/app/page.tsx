@@ -47,7 +47,7 @@ function Hero() {
         <div>
           <h1 className="text-[2.6rem] leading-[1.02] font-[720] tracking-[-0.035em] sm:text-[3.25rem]">{PERSON.name}</h1>
           <p className="mt-3 text-[1.0625rem] font-medium">
-            {PERSON.role} at {PERSON.company}
+            {PERSON.role}
           </p>
           <ul className="muted mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem]">
             <li className="flex items-center gap-1.5"><PinIcon width={15} height={15} /> {PERSON.location}</li>

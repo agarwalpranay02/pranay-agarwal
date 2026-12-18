@@ -7,7 +7,7 @@
 export const PERSON = {
   name: "Pranay Agarwal",
   initials: "PA",
-  role: "AI/ML Engineer",
+  role: "Machine Learning Engineer & Researcher",
   company: "MaxBrain Technologies",
   location: "Jaipur, India",
   timezone: "Asia/Kolkata",
@@ -27,7 +27,7 @@ export const PERSON = {
 
 export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://pranay-agarwal.vercel.app",
-  title: "Pranay Agarwal · AI/ML Engineer",
+  title: "Pranay Agarwal · Machine Learning Engineer & Researcher",
   description:
     "Pranay Agarwal builds computer vision and on-device ML systems: four shipped products, Springer publications, public datasets and a registered design.",
 };
@@ -73,8 +73,8 @@ export const PRODUCTS: Product[] = [
       "A free, installable web app that flags potential copies across training and test sets using pixels and class labels. It runs on your device, shows each match side by side and keeps detected groups together when you split the data.",
     metrics: [
       { value: "9.61 points", label: "test accuracy lost on CIFAR-10 when validation copies influenced model choice" },
-      { value: "356", label: "training runs, including 36 comparing three pretrained networks" },
-      { value: "0.732", label: "copy-detection AP on 12,750 brinjal variants" },
+      { value: "75 fits", label: "ResNet-18 runs testing shared objects and clean controls on ETH-80" },
+      { value: "140 audits", label: "simulations testing whether source records could change the winner" },
     ],
     stack: ["Python", "SciPy", "PyTorch", "OpenCLIP", "TypeScript", "Web Workers", "Next.js", "PWA"],
   },
@@ -367,29 +367,18 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "augleak",
     problem:
-      "Edited versions of the same photo can land in both training and test sets. I tested whether that changes which classifier wins. With medium edits, DINOv2 led on unseen photos and SSCD led when edited siblings entered the training gallery. I replicated the reversal on 3,000 new queries across ten disjoint CIFAR panels with one neighbour. With five neighbours DINOv2 kept its lead. I then tested the same comparison on 3,000 satellite tiles from EuroSAT.",
+      "Two pictures of the same object can end up on opposite sides of a dataset split. A model may recognise the object and score well on validation. I wanted to know when that would actually make me pick a worse model.",
     approach:
-      "AugLeak compares photos under 28 transformations and uses class labels to score unusually close pairs. It runs locally in Web Workers. The Python experiments also evaluate SSCD and DINOv2 on the same files.",
+      "I built an in-browser audit that compares images under 28 transformations and shows likely matches side by side. In a separate set of experiments, I selected twice from the same trained models and tested both choices on the same held-out sources.",
     results: [
-      { label: "Fixed queries, medium edits and one neighbour", value: "29 points to 5.5", note: "DINOv2 led SSCD by 29 points without siblings. At full exposure SSCD led by 5.5 points." },
-      { label: "When training copies change the winner", value: "4.63 and 5.56 points", note: "Choosing among ten classifiers using validation images with training copies reduced test accuracy by 4.63 points on Fashion-MNIST and 5.56 on MNIST. The other three new datasets gave less certain results." },
-      { label: "Fine-tuning a pretrained transformer", value: "40 runs on an RTX 3050", note: "I fine-tuned all 12 blocks of DINOv2 ViT-S/14. On Flowers, validation accuracy rose by 9.40 points with copies. Both checkpoint choices averaged 85.40% on separate test photographs. On SVHN, test accuracy was 38.85% versus 38.90%." },
-      { label: "Choosing between networks", value: "36 fine-tuning runs", note: "I compared ResNet-18, MobileNetV3-Small and DINOv2 on the same photos. Choosing a network with validation copies cost 2.75 test accuracy points on Flowers and gained 0.26 on brinjal, averaged over three runs per collection." },
-      { label: "Checking image provenance", value: "6,527 of 24,600 lookups", note: "With reliable source records, a stopping rule recovered all winning models in 140 simulations. Allowing one wrong source record per comparison, full inspection guaranteed the complete set in 58 cases and a specific winner in 107." },
-      { label: "Choosing a classifier without a copy detector", value: "9.61 points lost", note: "I trained 80 small CNNs and compared ten classifiers built on DINOv2 and CLIP. On CIFAR-10, choosing among the ten using validation copies cut test accuracy from 82.71% to 73.10%. The CNNs and EuroSAT did not show a comparable loss." },
-      { label: "External check on EuroSAT satellite images", value: "3,000 queries", note: "I repeated the one-neighbour comparison on ten disjoint panels of EuroSAT tiles. Without copies, SSCD led by 9.43 points. With an edited copy for every query, SSCD led by 18.57 points." },
-      { label: "Choosing a classifier on a contaminated validation set", value: "29.2 points lost", note: "On ten CIFAR panels with a copy of every validation photo, I tested each choice on separate images. Pixel filtering cut mean loss to 17.47 points. An SSCD audit recovered the best classifier in all ten panels. On ridge gourd, pixel filtering increased loss." },
-      { label: "MobileNetV3 fine-tuned on a random split, 8 versions per photo", value: "98.2% reported", note: "73.6% on fresh photographs; EfficientNet-B0 98.8% vs 75.0%" },
-      { label: "CLIP ViT-B/32 fine-tuned end to end on an RTX 3050", value: "98.85% internal", note: "87.03% on 3,000 held-out CIFAR images, mean of three seeds" },
-      { label: "Copy detection on 12,750 brinjal variants", value: "0.732 AP", note: "Raw SSCD and DINOv2 cosine score 0.683 and 0.598 on the same files. The published 13,600-file release also includes 850 original photographs." },
-      { label: "Accuracy overstatement left after evaluation", value: "+1.1 points", note: "against +7.7 with a naive random split" },
-      { label: "Brain Tumor MRI (Kaggle), official test set", value: "88 of 394 identical", note: "One rater marked 40 further matches as the same slice" },
-      { label: "PlantDoc, official test set", value: "8 exact matches", note: "Across labels. One rater also marked 17 of 40 high-ranked same-class pairs as the same photograph" },
-      { label: "160-pixel field photos (PlantDoc-Aug), random split", value: "97.9% reported", note: "39.2% on 212 screened holdout photos (1-NN, 160 px, 27 classes)" },
-      { label: "Browser engine against the Python reference", value: "identical", note: "same 29 of 75 test images flagged on the demo split" },
+      { label: "Classifier selection on CIFAR-10", value: "9.61 points lost", note: "Across ten panels of images, choosing among ten nearest-neighbour and ridge classifiers with edited copies in training lowered mean test accuracy from 82.71% to 73.10%." },
+      { label: "Different views of the same object", value: "75 ResNet-18 fits", note: "I ran two experiments on 3,280 views of 80 objects. In the first, shared objects raised validation accuracy by 13.22 points but cost 0.55 points on held-out objects. With a clean training control, the cost was 0.57 points." },
+      { label: "Choosing between pretrained networks", value: "36 fine-tuning runs", note: "Across three runs per archive, validation overlap cost 2.75 test accuracy points on Flowers. On brinjal the exposed choice gained 0.26 points." },
+      { label: "Verifying the winning model", value: "140 simulated audits", note: "Allowing one wrong source report per comparison, checking every record guaranteed the complete winner set in 58 cases and at least one winner in 107. I tested how trusted class totals change those guarantees." },
+      { label: "Browser and Python parity", value: "29 of 75", note: "The browser and Python implementation flagged exactly the same demo images. Each match is a candidate for review." },
     ],
     resultsNote:
-      "The research code includes per-seed records, source-group partitions and scripts to regenerate the numerical tables. One rater reviewed the visual audit pairs.",
+      "The experiments deliberately introduce overlap. The results describe the selected models on these datasets. They do not estimate how often leakage occurs in published work.",
     pipeline: [
       { where: "Browser", title: "Read", detail: "Folders or ZIP files read in the tab; nothing is uploaded" },
       { where: "Workers", title: "Two views", detail: "A blurred grey thumbnail in a centred disc and a 64-bit DCT hash, one worker per core" },

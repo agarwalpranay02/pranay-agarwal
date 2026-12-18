@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { PERSON } from "@/lib/content";
 
-export const alt = "Pranay Agarwal, AI/ML Engineer";
+export const alt = "Pranay Agarwal, Machine Learning Engineer & Researcher";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -37,7 +37,7 @@ export default async function Image() {
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -3.5, lineHeight: 1 }}>{PERSON.name}</div>
-            <div style={{ fontSize: 34, fontWeight: 500, marginTop: 22 }}>{`${PERSON.role} at ${PERSON.company}`}</div>
+            <div style={{ fontSize: 34, fontWeight: 500, marginTop: 22 }}>{PERSON.role}</div>
             <div style={{ fontSize: 26, fontWeight: 500, marginTop: 14, color: "#6f6964", maxWidth: 640, lineHeight: 1.35 }}>
               Computer vision and on-device ML, from field datasets to models that run in a phone&apos;s browser.
             </div>
