@@ -73,7 +73,7 @@ export const PRODUCTS: Product[] = [
       "A free, installable web app that flags potential copies across training and test sets using pixels and class labels. It runs on your device, shows each match side by side and keeps detected groups together when you split the data.",
     metrics: [
       { value: "9.61 points", label: "test accuracy lost on CIFAR-10 when validation copies influenced model choice" },
-      { value: "75 fits", label: "ResNet-18 runs testing shared objects and clean controls on ETH-80" },
+      { value: "324 fits", label: "fine-tuning runs across iWildCam and Snapshot Serengeti" },
       { value: "140 audits", label: "simulations testing whether source records could change the winner" },
     ],
     stack: ["Python", "SciPy", "PyTorch", "OpenCLIP", "TypeScript", "Web Workers", "Next.js", "PWA"],
@@ -372,6 +372,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "I built an in-browser audit that compares images under 28 transformations and shows likely matches side by side. In a separate set of experiments, I selected twice from the same trained models and tested both choices on the same held-out sources.",
     results: [
       { label: "Classifier selection on CIFAR-10", value: "9.61 points lost", note: "Across ten panels of images, choosing among ten nearest-neighbour and ridge classifiers with edited copies in training lowered mean test accuracy from 82.71% to 73.10%." },
+      { label: "Camera-trap model selection", value: "30 unseen sites", note: "On iWildCam, overlap raised the best validation score by 10.73 points but cost 0.21 points on new events. I then balanced three species at each Serengeti site. Clean and exposed choices scored 68.98% and 66.20% on held-out sites. Three further training seeds gave a signed cost of 3.15 points on the same split." },
       { label: "Different views of the same object", value: "75 ResNet-18 fits", note: "I ran two experiments on 3,280 views of 80 objects. In the first, shared objects raised validation accuracy by 13.22 points but cost 0.55 points on held-out objects. With a clean training control, the cost was 0.57 points." },
       { label: "Choosing between pretrained networks", value: "36 fine-tuning runs", note: "Across three runs per archive, validation overlap cost 2.75 test accuracy points on Flowers. On brinjal the exposed choice gained 0.26 points." },
       { label: "Verifying the winning model", value: "140 simulated audits", note: "Allowing one wrong source report per comparison, checking every record guaranteed the complete winner set in 58 cases and at least one winner in 107. I tested how trusted class totals change those guarantees." },

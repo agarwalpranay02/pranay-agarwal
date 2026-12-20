@@ -78,7 +78,7 @@ export const RESUME = {
       ],
       bullets: [
         "Built a local image audit with **Web Workers**. Python and browser checks flagged the same 29 of 75 demo images.",
-        "Ran **75 ResNet-18 fits** on 3,280 views of 80 objects to test how source overlap affects model selection.",
+        "Fine-tuned three architectures in **324 runs** across iWildCam and Snapshot Serengeti, testing transfer to 30 new sites.",
         "Measured a **9.61-point** test accuracy loss across ten CIFAR-10 panels when copies influenced classifier selection.",
       ],
     },
