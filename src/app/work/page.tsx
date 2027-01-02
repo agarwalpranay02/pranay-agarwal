@@ -38,6 +38,7 @@ function Study({ product, study }: { product: Product; study: CaseStudy }) {
         </a>
       </div>
       <p className="mt-1 text-[1.0625rem]">{product.tagline}</p>
+      {product.slug === "augleak" && <p className="mt-3"><a className="link" href="https://augleak.vercel.app/paper/verification">Try the eight-record audit</a>{" · "}<a className="link" href="https://github.com/agarwalpranay02/augleak/tree/main/research/verification">Reproduce the comparisons</a></p>}
 
       <div className="mt-8 grid gap-8 sm:grid-cols-2">
         <div>

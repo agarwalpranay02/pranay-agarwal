@@ -33,3 +33,7 @@ Résumé: edit [`src/lib/resume.ts`](src/lib/resume.ts), then `npm run resume` (
 ## Licence
 
 Copyright © 2026 Pranay Agarwal. All rights reserved; see [LICENSE](LICENSE).
+
+## AugLeak case study
+
+The [portfolio](https://pranay-agarwal.vercel.app/work#augleak) links the browser audit, the [adaptive verification exercise](https://augleak.vercel.app/paper/verification) and the [exact solver](https://github.com/agarwalpranay02/augleak/tree/main/research/verification). The résumé project entry is generated from src/lib/resume.ts.

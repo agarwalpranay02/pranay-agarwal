@@ -65,16 +65,16 @@ export const PRODUCTS: Product[] = [
   {
     slug: "augleak",
     name: "AugLeak",
-    tagline: "Check image datasets for hidden copies before training",
+    tagline: "Find hidden copies and verify which model wins",
     url: "https://augleak.vercel.app",
     image: "/img/augleak.webp",
     imageAlt: "AugLeak home page: three photographs, six files each, with the test files and their training copies circled",
     summary:
-      "A free, installable web app that flags potential copies across training and test sets using pixels and class labels. It runs on your device, shows each match side by side and keeps detected groups together when you split the data.",
+      "I built a browser tool that finds possible copies across dataset splits. Its interactive audit shows how a tie rule can change which source records you need to check.",
     metrics: [
       { value: "9.61 points", label: "test accuracy lost on CIFAR-10 when validation copies influenced model choice" },
       { value: "324 fits", label: "fine-tuning runs across iWildCam and Snapshot Serengeti" },
-      { value: "140 audits", label: "simulations testing whether source records could change the winner" },
+      { value: "1,287 patterns", label: "exact comparisons of batch and adaptive verification for three models" },
     ],
     stack: ["Python", "SciPy", "PyTorch", "OpenCLIP", "TypeScript", "Web Workers", "Next.js", "PWA"],
   },
@@ -371,6 +371,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     approach:
       "I built an in-browser audit that compares images under 28 transformations and shows likely matches side by side. In a separate set of experiments, I selected twice from the same trained models and tested both choices on the same held-out sources.",
     results: [
+      { label: "Checking the same decisions", value: "7 or 8 records", note: "I enumerated 1,287 score patterns. In 94, the tie order changed and multiple winners remained possible across the required cases. Promotion removed a one-check saving in three and created one in four." },
+      { label: "Verification under a budget", value: "222 decisions", note: "I tested a greedy audit that checks up to 10% of the sources and tolerates one wrong reply. It certified 38 choices with fixed priority and 41 with the pooled winner first. One camera archive supplied 38 in each total." },
       { label: "Classifier selection on CIFAR-10", value: "9.61 points lost", note: "Across ten panels of images, choosing among ten nearest-neighbour and ridge classifiers with edited copies in training lowered mean test accuracy from 82.71% to 73.10%." },
       { label: "Camera-trap model selection", value: "30 unseen sites", note: "On iWildCam, overlap raised the best validation score by 10.73 points but cost 0.21 points on new events. I then balanced three species at each Serengeti site. Clean and exposed choices scored 68.98% and 66.20% on held-out sites. Three further training seeds gave a signed cost of 3.15 points on the same split." },
       { label: "Different views of the same object", value: "75 ResNet-18 fits", note: "I ran two experiments on 3,280 views of 80 objects. In the first, shared objects raised validation accuracy by 13.22 points but cost 0.55 points on held-out objects. With a clean training control, the cost was 0.57 points." },

@@ -77,9 +77,9 @@ export const RESUME = {
         { label: "Code", url: "https://github.com/agarwalpranay02/augleak" },
       ],
       bullets: [
-        "Built a local image audit with **Web Workers**. Python and browser checks flagged the same 29 of 75 demo images.",
-        "Fine-tuned three architectures in **324 runs** across iWildCam and Snapshot Serengeti, testing transfer to 30 new sites.",
-        "Measured a **9.61-point** test accuracy loss across ten CIFAR-10 panels when copies influenced classifier selection.",
+        "Built a browser audit with **Web Workers**. Python and the browser flagged the same 29 of 75 test images.",
+        "Enumerated **1,287 score patterns** to test how tie rules change the number of source records needed to verify a model.",
+        "Tested **222 model choices** across six archives with a 10% inspection budget and up to one incorrect source record.",
       ],
     },
     {
